@@ -1,0 +1,716 @@
+@import "tailwindcss";
+
+/* ============================================
+   Seedream Studio · Design System
+   Warm Studio · Cream/Amber/Terracotta · Syne + Manrope
+   ============================================ */
+
+@theme {
+  --font-heading: 'Syne', system-ui, sans-serif;
+  --font-body: 'Manrope', system-ui, sans-serif;
+
+  /* Background depths — warm cream palette */
+  --color-bg-deep: #F3EDE4;
+  --color-bg-base: #FAF7F2;
+  --color-bg-card: #FFFFFF;
+  --color-bg-hover: #F5EFE7;
+  --color-surface-elevated: #FFFDF9;
+
+  /* Borders — dark-based for light theme */
+  --color-border-subtle: rgba(0, 0, 0, 0.06);
+  --color-border-card: rgba(0, 0, 0, 0.08);
+  --color-border-hover: rgba(200, 120, 20, 0.30);
+
+  /* Text — warm browns */
+  --color-text-primary: #2D2318;
+  --color-text-secondary: #6B5E4F;
+  --color-text-muted: #A09484;
+
+  /* Amber palette — warm, grounded */
+  --color-amber: #D4872A;
+  --color-amber-bright: #E8952E;
+  --color-amber-muted: #A0621B;
+  --color-amber-glow: rgba(212, 135, 42, 0.18);
+  --color-amber-glow-strong: rgba(212, 135, 42, 0.30);
+  --color-glow-ambient: rgba(212, 135, 42, 0.06);
+
+  /* Accent colors */
+  --color-coral: #E07363;
+  --color-coral-glow: rgba(224, 115, 99, 0.12);
+  --color-success: #4CAF87;
+  --color-error: #D95555;
+
+  /* Shadows — warm-tinted */
+  --shadow-card-elevated: 0 4px 24px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  --shadow-card-floating: 0 12px 48px rgba(0, 0, 0, 0.10), 0 0 80px rgba(212, 135, 42, 0.06);
+  --shadow-glow-amber: 0 0 60px rgba(212, 135, 42, 0.15);
+
+  /* Radii */
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+}
+
+@layer base {
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    background: var(--color-bg-deep);
+    color: var(--color-text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+}
+
+/* ============================================
+   Keyframe Animations
+   ============================================ */
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 16px rgba(212, 135, 42, 0.10); }
+  50%      { box-shadow: 0 0 40px rgba(212, 135, 42, 0.22); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33%      { transform: translateY(-12px) rotate(1deg); }
+  66%      { transform: translateY(-6px) rotate(-0.5deg); }
+}
+
+@keyframes drift-slow {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(30px, -20px) scale(1.05); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+@keyframes border-glow {
+  0%, 100% { border-color: rgba(212, 135, 42, 0.12); }
+  50%      { border-color: rgba(212, 135, 42, 0.35); }
+}
+
+@keyframes text-shimmer {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes logo-glow {
+  0%, 100% { opacity: 0.4; transform: scale(0.9); }
+  50%      { opacity: 0.8; transform: scale(1.12); }
+}
+
+/* ============================================
+   Background Atmosphere — Warm Sunlit Studio
+   ============================================ */
+
+.bg-studio {
+  position: relative;
+  background:
+    linear-gradient(rgba(243, 237, 228, 0.35), rgba(243, 237, 228, 0.35)),
+    url('/images/background.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+.bg-studio::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    /* Warm sunlight from top-left */
+    radial-gradient(ellipse 80% 50% at 15% 5%, rgba(212, 135, 42, 0.10) 0%, transparent 55%),
+    /* Soft terracotta wash bottom-right */
+    radial-gradient(ellipse 60% 40% at 85% 95%, rgba(200, 100, 60, 0.06) 0%, transparent 55%),
+    /* Golden center ambient */
+    radial-gradient(ellipse 70% 60% at 50% 45%, rgba(212, 160, 60, 0.05) 0%, transparent 65%),
+    /* Warm cream fill top-right */
+    radial-gradient(ellipse 50% 35% at 90% 10%, rgba(240, 210, 150, 0.08) 0%, transparent 55%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Subtle grain-like texture */
+.bg-studio::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(180, 150, 120, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(180, 150, 120, 0.04) 1px, transparent 1px);
+  background-size: 72px 72px;
+  pointer-events: none;
+  z-index: 0;
+  mask-image: radial-gradient(ellipse 60% 50% at 50% 40%, black 0%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 40%, black 0%, transparent 70%);
+}
+
+/* ============================================
+   Ambient Floating Orbs
+   ============================================ */
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ============================================
+   Card Variants
+   ============================================ */
+
+.card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-card);
+  border-radius: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  transition: border-color 300ms ease, box-shadow 300ms ease, background 300ms ease;
+}
+
+.card:hover {
+  border-color: var(--color-border-hover);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06), 0 0 60px rgba(212, 135, 42, 0.06);
+}
+
+/* Card with animated amber border glow */
+.card-glow {
+  background: var(--color-bg-card);
+  border: 1px solid rgba(212, 135, 42, 0.15);
+  border-radius: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  animation: border-glow 5s ease-in-out infinite;
+  transition: box-shadow 400ms ease, border-color 400ms ease;
+}
+
+.card-glow:hover {
+  border-color: rgba(212, 135, 42, 0.45);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), 0 0 80px rgba(212, 135, 42, 0.10);
+}
+
+/* Glass card with subtle blur */
+.card-glass {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 252, 245, 0.5) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 20px;
+}
+
+/* ============================================
+   Section Divider
+   ============================================ */
+
+.section-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(212, 135, 42, 0.12) 20%,
+    rgba(212, 135, 42, 0.28) 50%,
+    rgba(212, 135, 42, 0.12) 80%,
+    transparent 100%
+  );
+  margin: 0 auto;
+  max-width: 600px;
+}
+
+/* ============================================
+   Section Heading
+   ============================================ */
+
+.section-heading {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.section-heading::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(212, 135, 42, 0.30) 0%, transparent 100%);
+  max-width: 120px;
+}
+
+/* ============================================
+   Buttons
+   ============================================ */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 36px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 60px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #D4872A 0%, #E8952E 40%, #D4872A 100%);
+  background-size: 200% 100%;
+  box-shadow: 0 4px 20px rgba(212, 135, 42, 0.30), 0 0 40px rgba(212, 135, 42, 0.15);
+  transition: all 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 0%, rgba(255, 255, 255, 0.20) 50%, transparent 100%);
+  background-size: 200% 100%;
+  transition: background-position 400ms ease;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 8px 32px rgba(212, 135, 42, 0.40), 0 0 70px rgba(212, 135, 42, 0.25);
+  transform: translateY(-2px);
+  background-position: 100% 0;
+}
+
+.btn-primary:hover::after {
+  background-position: 100% 0;
+}
+
+.btn-primary:active {
+  transform: scale(0.96);
+  box-shadow: 0 2px 12px rgba(212, 135, 42, 0.25);
+  transition: all 100ms ease;
+}
+
+.btn-primary:disabled {
+  opacity: 0.40;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Secondary ghost button */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  background: transparent;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 60px;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.btn-ghost:hover {
+  color: var(--color-text-primary);
+  border-color: var(--color-border-hover);
+  background: rgba(212, 135, 42, 0.04);
+}
+
+/* ============================================
+   Category Chips
+   ============================================ */
+
+.chip-row {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 4px;
+  position: relative;
+}
+
+.chip-row::-webkit-scrollbar { display: none; }
+
+.chip {
+  flex-shrink: 0;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font-body);
+  color: var(--color-text-muted);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 60px;
+  cursor: pointer;
+  transition: all 250ms cubic-bezier(0.22, 1, 0.36, 1);
+  letter-spacing: 0.005em;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.chip:hover {
+  color: var(--color-text-secondary);
+  border-color: var(--color-border-hover);
+  background: var(--color-bg-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.chip.active {
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #D4872A 0%, #C07528 100%);
+  border-color: transparent;
+  box-shadow: 0 4px 16px rgba(212, 135, 42, 0.30);
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* Chip-row fade edge indicators */
+.chip-fade-container {
+  position: relative;
+}
+
+.chip-fade-container::before,
+.chip-fade-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 36px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.chip-fade-container::before {
+  left: 0;
+  background: linear-gradient(to right, var(--color-bg-deep), transparent);
+}
+
+.chip-fade-container::after {
+  right: 0;
+  background: linear-gradient(to left, var(--color-bg-deep), transparent);
+}
+
+/* Smaller sub-chip */
+.subchip {
+  flex-shrink: 0;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 60px;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.subchip:hover {
+  color: var(--color-text-secondary);
+  border-color: rgba(0, 0, 0, 0.06);
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.subchip.active {
+  color: var(--color-amber);
+  background: rgba(212, 135, 42, 0.08);
+  border-color: rgba(212, 135, 42, 0.22);
+}
+
+/* ============================================
+   Text Input — Large Hero Style
+   ============================================ */
+
+.input-hero {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 28px;
+  line-height: 1.4;
+  color: var(--color-text-primary);
+  resize: none;
+  caret-color: var(--color-amber);
+}
+
+.input-hero::placeholder {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+@media (min-width: 768px) {
+  .input-hero { font-size: 36px; }
+}
+
+/* Regular input */
+.input-field {
+  width: 100%;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-card);
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-family: var(--font-body);
+  color: var(--color-text-primary);
+  outline: none;
+  transition: all 200ms ease;
+}
+
+.input-field:focus {
+  border-color: rgba(212, 135, 42, 0.45);
+  box-shadow: 0 0 0 3px rgba(212, 135, 42, 0.06);
+}
+
+.input-field::placeholder { color: var(--color-text-muted); }
+
+/* ============================================
+   Drop Zone — Inline
+   ============================================ */
+
+.drop-zone {
+  border: 2px dashed rgba(0, 0, 0, 0.10);
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.01);
+  cursor: pointer;
+  transition: all 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.drop-zone:hover {
+  border-color: rgba(212, 135, 42, 0.35);
+  background: rgba(212, 135, 42, 0.04);
+}
+
+.drop-zone.dragover {
+  border-color: rgba(212, 135, 42, 0.55);
+  background: rgba(212, 135, 42, 0.07);
+  transform: scale(1.02);
+}
+
+.drop-zone.dragover .drop-icon {
+  color: rgba(212, 135, 42, 0.7);
+  transform: scale(1.15);
+}
+
+.drop-zone .drop-icon {
+  transition: all 300ms ease;
+}
+
+/* ============================================
+   Image Gallery Grid
+   ============================================ */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-card);
+  cursor: pointer;
+  transition: all 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  aspect-ratio: 4/5;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.gallery-item:hover {
+  transform: translateY(-6px) scale(1.02);
+  border-color: rgba(212, 135, 42, 0.40);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.10), 0 0 80px rgba(212, 135, 42, 0.10);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1), opacity 500ms ease;
+}
+
+.gallery-item:hover img { transform: scale(1.08); }
+
+/* ============================================
+   Skeleton
+   ============================================ */
+
+.skeleton {
+  background: linear-gradient(
+    105deg,
+    rgba(0, 0, 0, 0.03) 25%,
+    rgba(0, 0, 0, 0.07) 40%,
+    rgba(0, 0, 0, 0.03) 55%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s ease-in-out infinite;
+  border-radius: 16px;
+}
+
+.skeleton-amber {
+  background: linear-gradient(
+    105deg,
+    rgba(212, 135, 42, 0.04) 25%,
+    rgba(212, 135, 42, 0.12) 40%,
+    rgba(212, 135, 42, 0.04) 55%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.4s ease-in-out infinite;
+  border-radius: 16px;
+}
+
+/* ============================================
+   Animatable — entrance animation utility
+   ============================================ */
+
+.animate-in {
+  opacity: 0;
+  animation: fade-in-up 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ============================================
+   Scrollbar
+   ============================================ */
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.10);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.18);
+}
+
+/* ============================================
+   Feature Cards — capability showcase
+   ============================================ */
+
+.feature-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-card);
+  border-radius: 20px;
+  padding: 28px 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  transition: all 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: default;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 135, 42, 0.30);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06), 0 0 60px rgba(212, 135, 42, 0.06);
+}
+
+.feature-card .feature-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  transition: transform 350ms ease;
+}
+
+.feature-card:hover .feature-icon {
+  transform: scale(1.08);
+}
+
+/* ============================================
+   Decorative Shapes — abstract creative forms
+   ============================================ */
+
+.deco-shape {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.deco-circle {
+  border-radius: 50%;
+  border: 1.5px solid rgba(212, 135, 42, 0.12);
+}
+
+.deco-dot-grid {
+  background-image: radial-gradient(circle, rgba(212, 135, 42, 0.15) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* ============================================
+   Stat Badge
+   ============================================ */
+
+.stat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: rgba(212, 135, 42, 0.06);
+  border: 1px solid rgba(212, 135, 42, 0.12);
+  border-radius: 60px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-amber);
+}
+
+/* ============================================
+   Workbench Card — the creation zone
+   ============================================ */
+
+.workbench-card {
+  background: var(--color-bg-card);
+  border: 1px solid rgba(212, 135, 42, 0.10);
+  border-radius: 24px;
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.03),
+    0 0 0 1px rgba(0, 0, 0, 0.02),
+    0 0 80px rgba(212, 135, 42, 0.04);
+  transition: all 400ms ease;
+}
+
+.workbench-card:focus-within {
+  border-color: rgba(212, 135, 42, 0.35);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.06),
+    0 0 0 1px rgba(212, 135, 42, 0.05),
+    0 0 100px rgba(212, 135, 42, 0.08);
+}
+
+/* ============================================
+   Reduced Motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
